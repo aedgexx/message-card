@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ✧</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, #fff4f9, transparent 65%),
+    linear-gradient(135deg, #e8ddfa, #f8dfea, #e3eaff);
+  font-family: 'Gowun Dodum', sans-serif;
+  color: #79668f;
+  cursor: crosshair;
+}
+
+header {
+  text-align: center;
+  padding: 45px 15px 15px;
+  position: relative;
+  z-index: 2;
+}
+
+header .small {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  letter-spacing: 4px;
+  font-size: 13px;
+  color: #ae91bd;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(30px, 6vw, 48px);
+  margin: 12px 0;
+  color: #987cb1;
+}
+
+header p {
+  font-size: 14px;
+  color: #a78fb3;
+}
+
+.stage {
+  width: min(900px, 95%);
+  min-height: 560px;
+  margin: 0 auto 50px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 165px);
+  place-items: center;
+  padding: 20px;
+  perspective: 900px;
+}
+
+.item {
+  position: relative;
+  border: none;
+  background: transparent;
+  font-size: clamp(58px, 9vw, 90px);
+  cursor: pointer;
+  filter: drop-shadow(0 9px 9px #9b7bb344);
+  transition: transform .35s ease, filter .35s ease;
+  animation: float 3s ease-in-out infinite alternate;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item:nth-child(2n) { animation-delay: -.8s; }
+.item:nth-child(3n) { animation-delay: -1.5s; }
+
+.item:hover, .item:focus-visible {
+  transform: translateY(-15px) scale(1.2) rotate(-5deg);
+  filter:
+    drop-shadow(0 0 12px #fff)
+    drop-shadow(0 0 23px #d7a9ff)
+    drop-shadow(0 0 35px #ffcae9);
+  z-index: 5;
+  outline: none;
+}
+
+.item::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #fff5ff;
+  filter: blur(25px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity .3s;
+}
+
+.item:hover::after { opacity: .9; }
+
+.item.selected {
+  animation: chosen .8s ease forwards;
+  z-index: 10;
+}
+
+@keyframes float {
+  from { translate: 0 0; }
+  to { translate: 0 -9px; }
+}
+
+@keyframes chosen {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.5) rotate(12deg); }
+  100% { transform: scale(2) rotate(360deg); opacity: 0; }
+}
+
+/* 반짝이 */
+.spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  animation: sparkle .8s ease-out forwards;
+}
+
+@keyframes sparkle {
+  0% { opacity: 1; transform: scale(0) rotate(0); }
+  100% { opacity: 0; transform: scale(1.8) translateY(-30px) rotate(100deg); }
+}
+
+/* 선택 후 화면 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(94, 67, 119, .45);
+  backdrop-filter: blur(0px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s, backdrop-filter .7s;
+  padding: 20px;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+  backdrop-filter: blur(12px);
+}
+
+.reveal {
+  position: relative;
+  width: min(440px, 95vw);
+  min-height: 420px;
+  padding: 42px 30px;
+  background: linear-gradient(145deg, #fffafc, #f6e8ff);
+  border: 2px solid white;
+  border-radius: 8px 35px 8px 35px;
+  box-shadow: 0 0 50px #ffe1ff, 0 20px 60px #5f427755;
+  text-align: center;
+  transform: translateY(100px) rotateX(30deg) scale(.5);
+  transition: transform .9s cubic-bezier(.2,1.5,.5,1);
+}
+
+.overlay.show .reveal {
+  transform: translateY(0) rotateX(0) scale(1);
+}
+
+.reveal::before {
+  content: '✧  ·  ✦  ·  ✧';
+  display: block;
+  font-size: 24px;
+  color: #d5a5e5;
+  margin-bottom: 15px;
+}
+
+.reveal h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 37px;
+  color: #b18ac7;
+  margin: 12px 0 25px;
+}
+
+.reveal .message {
+  line-height: 2.2;
+  font-size: 16px;
+  color: #806c91;
+  white-space: pre-line;
+}
+
+.reveal .decoration {
+  font-size: 38px;
+  margin: 25px 0;
+}
+
+.close {
+  border: 1px solid #d8bce5;
+  color: #9876ad;
+  background: white;
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.close:hover {
+  background: #ead9f5;
+  transform: scale(1.05);
+}
+
+#hint {
+  text-align: center;
+  color: #aa91b9;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+@media(max-width:600px) {
+  .stage {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 130px);
+    padding: 5px;
+    min-height: 530px;
+  }
+  .item { font-size: 60px; }
+  header { padding-top: 35px; }
+  .reveal { min-height: 380px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="small">A LITTLE SURPRISE FOR YOU</div>
+  <h1>Choose Your Moment ✧</h1>
+  <p>수많은 것들 중에서, 너의 마음이 향하는 하나를 골라봐.</p>
+</header>
+
+<main class="stage" id="stage">
+  <button class="item" aria-label="편지 선택">💌</button>
+  <button class="item" aria-label="선물 선택">🎁</button>
+  <button class="item" aria-label="편지 선택">✉️</button>
+  <button class="item" aria-label="선물 선택">🎀</button>
+  <button class="item" aria-label="선물 선택">🩷</button>
+  <button class="item" aria-label="편지 선택">💌</button>
+  <button class="item" aria-label="선물 선택">🎁</button>
+  <button class="item" aria-label="편지 선택">💌</button>
+  <button class="item" aria-label="선물 선택">🎁</button>
+  <button class="item" aria-label="편지 선택">✉️</button>
+  <button class="item" aria-label="선물 선택">🎀</button>
+  <button class="item" aria-label="편지 선택">💌</button>
+</main>
+
+<div id="hint">✧ PICK ONE ✧</div>
+
+<div class="overlay" id="overlay">
+  <div class="reveal">
+    <div class="decoration" id="decoration">🎁</div>
+    <h2 id="title">Congratulations!</h2>
+    <div class="message" id="message">
+      너를 위한 특별한 메시지가 도착했어.
+    </div>
+    <div class="decoration">♡ ✧ ♡</div>
+    <button class="close" onclick="closeReveal()">다시 돌아가기</button>
+  </div>
+</div>
+
+<script>
+const items = document.querySelectorAll('.item');
+const overlay = document.getElementById('overlay');
+
+let locked = false;
+
+// 마우스 이동 반짝이
+let lastSpark = 0;
+
+document.addEventListener('mousemove', (e) => {
+  const now = Date.now();
+  if (now - lastSpark < 45) return;
+  lastSpark = now;
+  createSpark(e.clientX, e.clientY);
+});
+
+function createSpark(x, y) {
+  const spark = document.createElement('span');
+  const symbols = ['✦', '✧', '⋆', '♡', '✨'];
+  spark.className = 'spark';
+  spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  spark.style.left = x + 'px';
+  spark.style.top = y + 'px';
+  spark.style.color = ['#fff', '#e9b5f8', '#ffd5e9', '#cbb5ff'][Math.floor(Math.random()*4)];
+  spark.style.fontSize = (10 + Math.random() * 13) + 'px';
+
+  document.body.appendChild(spark);
+  setTimeout(() => spark.remove(), 850);
+}
+
+// 클릭 시 주변에 별 폭발
+function burst(element) {
+  const rect = element.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+
+  for (let i = 0; i < 24; i++) {
+    const spark = document.createElement('span');
+    spark.className = 'spark';
+    spark.textContent = ['✦', '✧', '♡', '⋆'][i % 4];
+    spark.style.left = x + 'px';
+    spark.style.top = y + 'px';
+    spark.style.color = '#fff1ce';
+    spark.style.fontSize = '20px';
+
+    const angle = Math.PI * 2 * i / 24;
+    const distance = 70 + Math.random() * 100;
+
+    spark.animate([
+      { transform: 'translate(0,0) scale(0)', opacity: 1 },
+      {
+        transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px) scale(1.5)`,
+        opacity: 0
+      }
+    ], { duration: 900, easing: 'ease-out' });
+
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 950);
+  }
+}
+
+// 아이템 선택
+items.forEach((item, index) => {
+  item.addEventListener('click', () => {
+    if (locked) return;
+    locked = true;
+
+    burst(item);
+    item.classList.add('selected');
+
+    document.querySelectorAll('.item').forEach(other => {
+      if (other !== item) {
+        other.style.transition = 'all .7s ease';
+        other.style.transform = 'scale(.5) translateY(40px)';
+        other.style.opacity = '0';
+      }
+    });
+
+    setTimeout(() => {
+      const isGift = ['🎁', '🎀', '🩷'].includes(item.textContent);
+
+      document.getElementById('decoration').textContent =
+        isGift ? '🎁' : '💌';
+
+      document.getElementById('title').textContent =
+        'Congratulations!';
+
+      document.getElementById('message').textContent =
+        '특별한 순간을 진심으로 축하해!\n\n지금까지 걸어온 너의 모든 시간과\n앞으로 펼쳐질 새로운 날들을 응원할게.\n\n네가 선택한 이 순간이\n작은 행복으로 기억되기를.';
+
+      overlay.classList.add('show');
+
+      for(let i=0; i<35; i++) {
+        setTimeout(() => {
+          createSpark(
+            Math.random() * window.innerWidth,
+            Math.random() * window.innerHeight
+          );
+        }, i * 25);
+      }
+    }, 850);
+  });
+});
+
+// 다시 돌아가기
+function closeReveal() {
+  overlay.classList.remove('show');
+
+  setTimeout(() => {
+    items.forEach(item => {
+      item.classList.remove('selected');
+      item.style.opacity = '1';
+      item.style.transform = '';
+    });
+    locked = false;
+  }, 750);
+}
+</script>
+
+</body>
+</html>
